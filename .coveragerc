@@ -1,8 +1,8 @@
 [run]
-source = project_name
+source = shortener
 
 [report]
 omit =
     */python?.?/*
     */site-packages/nose/*
-    project_name/__main__.py
+    shortener/__main__.py
