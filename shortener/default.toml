@@ -13,6 +13,12 @@ host = "127.0.0.1"
 log_level = "info"
 reload = false
 
+[shortener]
+#  Uppercase and lowercase ASCII characters and digits in random order
+alphabet = "RdBpIq3lYrjWb2z1uQom6XisTV9wtg40G7a5UL8JfecEvDAHNnxFZkCSyKOhPM"
+min_length = 4
+redirect_status_code = 301
+
 [default.db]
 uri = "@jinja sqlite:///{{ this.current_env | lower }}.db"
 connect_args = {check_same_thread=false}

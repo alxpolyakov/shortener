@@ -4,10 +4,15 @@ dynaconf_merge = true
 [development.db]
 echo = true
 
+[shortener]
+#  Uppercase and lowercase ASCII characters and digits in random order
+alphabet = "RdBpIq3lYrjWb2z1uQom6XisTV9wtg40G7a5UL8JfecEvDAHNnxFZkCSyKOhPM"
+min_length = 4
+
 [development.server]
 log_level = "debug"
 reload = true
-cors_origins = ["http://localhost:3000", "http://localhost:4200"]
+cors_origins = ["*"]
 
 [production]
 dynaconf_merge = true
@@ -24,3 +29,4 @@ dynaconf_merge = true
 
 [testing.server]
 cors_origins = ["http://localhost:3000", "http://localhost:4200"]
+

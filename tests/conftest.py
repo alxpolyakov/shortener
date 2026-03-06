@@ -2,14 +2,12 @@ import os
 import sys
 import pytest
 from fastapi.testclient import TestClient
-from typer.testing import CliRunner
-from sqlalchemy.exc import IntegrityError
 
 # This next line ensures tests uses its own database and settings environment
 os.environ["FORCE_ENV_FOR_DYNACONF"] = "testing"  # noqa
 # WARNING: Ensure imports from `shortener` comes after this line
 from shortener import app, settings, db  # noqa
-from shortener.cli import create_user, cli  # noqa
+from shortener.cli import cli  # noqa
 
 
 # each test runs on cwd to its temp dir
@@ -44,29 +42,6 @@ def api_client():
     return TestClient(app)
 
 
-@pytest.fixture(scope="function")
-def api_client_authenticated():
-
-    try:
-        create_user("admin", "admin", superuser=True)
-    except IntegrityError:
-        pass
-
-    client = TestClient(app)
-    token = client.post(
-        "/token",
-        data={"username": "admin", "password": "admin"},
-        headers={"Content-Type": "application/x-www-form-urlencoded"},
-    ).json()["access_token"]
-    client.headers["Authorization"] = f"Bearer {token}"
-    return client
-
-
-@pytest.fixture(scope="function")
-def cli_client():
-    return CliRunner()
-
-
 def remove_db():
     # Remove the database file
     try:
@@ -78,4 +53,4 @@ def remove_db():
 @pytest.fixture(scope="session", autouse=True)
 def initialize_db(request):
     db.create_db_and_tables(db.engine)
-    request.addfinalizer(remove_db)
+    # request.addfinalizer(remove_db)
